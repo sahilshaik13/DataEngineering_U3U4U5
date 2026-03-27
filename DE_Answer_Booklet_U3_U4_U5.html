@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Data Engineering – Answer Booklet (Units 3, 4 & 5)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #14171f;
+    --surface2: #1c2030;
+    --border: #2a2f40;
+    --accent: #f0a500;
+    --accent2: #5b9cf6;
+    --accent3: #4ec994;
+    --accent4: #e25c6a;
+    --text: #e8eaf0;
+    --text-muted: #8891aa;
+    --unit3: #f0a500;
+    --unit4: #5b9cf6;
+    --unit5: #4ec994;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0d0f14 0%, #1a1f30 50%, #0d0f14 100%);
+    border-bottom: 2px solid var(--accent);
+    padding: 60px 40px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(240,165,0,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+  header p {
+    margin-top: 12px;
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-style: italic;
+  }
+  .badge-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .badge-u3 { background: rgba(240,165,0,0.15); border: 1px solid var(--unit3); color: var(--unit3); }
+  .badge-u4 { background: rgba(91,156,246,0.15); border: 1px solid var(--unit4); color: var(--unit4); }
+  .badge-u5 { background: rgba(78,201,148,0.15); border: 1px solid var(--unit5); color: var(--unit5); }
+
+  /* ── TOC ── */
+  .toc {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 24px;
+  }
+  .toc-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+  }
+  .toc-box h2 {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .toc-link {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: var(--surface2);
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+  }
+  .toc-link:hover { color: var(--text); background: var(--border); }
+  .toc-link.u3 { border-color: var(--unit3); }
+  .toc-link.u4 { border-color: var(--unit4); }
+  .toc-link.u5 { border-color: var(--unit5); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ── UNIT HEADER ── */
+  .unit-header {
+    margin: 60px 0 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .unit-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .unit-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .unit-header span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 12px;
+    margin-left: auto;
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .q-card:hover { border-color: var(--text-muted); }
+
+  .q-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .q-title {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .q-body { padding: 22px 24px; }
+
+  /* ── ANSWER ELEMENTS ── */
+  p.ans { margin-bottom: 12px; color: var(--text); }
+  p.ans:last-child { margin-bottom: 0; }
+
+  ul.ans-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  ul.ans-list li {
+    padding: 10px 14px 10px 42px;
+    background: var(--surface2);
+    border-radius: 8px;
+    position: relative;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  ul.ans-list li::before {
+    content: '→';
+    position: absolute;
+    left: 14px;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+  }
+  ul.ans-list li b { color: var(--accent); }
+  ul.ans-list.blue li::before { color: var(--accent2); }
+  ul.ans-list.blue li b { color: var(--accent2); }
+  ul.ans-list.green li::before { color: var(--accent3); }
+  ul.ans-list.green li b { color: var(--accent3); }
+
+  /* ── TABLE ── */
+  .tbl-wrap { overflow-x: auto; margin: 14px 0; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  thead tr { background: var(--surface2); }
+  thead th {
+    padding: 12px 16px;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+  }
+  thead th:first-child { color: var(--accent); }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+  tbody td {
+    padding: 11px 16px;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  tbody td:first-child { font-weight: 600; color: var(--accent); }
+  .u4-tbl thead th:first-child, .u4-tbl tbody td:first-child { color: var(--accent2); }
+  .u5-tbl thead th:first-child, .u5-tbl tbody td:first-child { color: var(--accent3); }
+
+  /* ── FLOWCHART ── */
+  .flow-wrap {
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 14px 0;
+    overflow-x: auto;
+  }
+  .flow-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  svg text { font-family: 'Source Serif 4', Georgia, serif; }
+
+  /* ── INLINE HIGHLIGHT ── */
+  .chip {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    background: rgba(240,165,0,0.12);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .chip.blue { background: rgba(91,156,246,0.12); color: var(--accent2); }
+  .chip.green { background: rgba(78,201,148,0.12); color: var(--accent3); }
+  .chip.red { background: rgba(226,92,106,0.12); color: var(--accent4); }
+
+  /* ── NOTE BOX ── */
+  .note {
+    padding: 12px 16px;
+    border-radius: 8px;
+    border-left: 3px solid var(--accent3);
+    background: rgba(78,201,148,0.07);
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin: 14px 0;
+  }
+  .note b { color: var(--accent3); }
+
+  /* ── SECTION LABEL ── */
+  .sec-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.73rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 18px 0 8px;
+  }
+
+  /* responsive */
+  @media (max-width: 640px) {
+    .q-header { flex-direction: column; gap: 8px; }
+    header { padding: 40px 20px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Data Engineering<br/>Answer Booklet</h1>
+  <p>VI Semester · CSE-IoT &amp; CSE-DS · Home Assignment Reference</p>
+  <div class="badge-row">
+    <span class="badge badge-u3">Unit 3 · Storage &amp; Sources</span>
+    <span class="badge badge-u4">Unit 4 · Ingestion</span>
+    <span class="badge badge-u5">Unit 5 · Serving</span>
+  </div>
+</header>
+
+<!-- TOC -->
+<div class="toc">
+  <div class="toc-box">
+    <h2>// Quick Navigation</h2>
+    <div class="toc-grid">
+      <a class="toc-link u3" href="#u3q1">U3-Q1 Data Generation at Source</a>
+      <a class="toc-link u3" href="#u3q2">U3-Q2 Human / Machine / System</a>
+      <a class="toc-link u3" href="#u3q3">U3-Q3 State vs Events</a>
+      <a class="toc-link u3" href="#u3q4">U3-Q4 Schema-on-Write vs Read</a>
+      <a class="toc-link u3" href="#u3q5">U3-Q5 Undercurrents</a>
+      <a class="toc-link u3" href="#u3q6">U3-Q6 Raw Ingredients of Storage</a>
+      <a class="toc-link u3" href="#u3q7">U3-Q7 File / Block / Object Storage</a>
+      <a class="toc-link u3" href="#u3q8">U3-Q8 HDFS Architecture</a>
+      <a class="toc-link u3" href="#u3q9">U3-Q9 Cache vs Memory Storage</a>
+      <a class="toc-link u3" href="#u3q10">U3-Q10 Storage Abstractions</a>
+      <a class="toc-link u4" href="#u4q1">U4-Q1 Data Ingestion Philosophy</a>
+      <a class="toc-link u4" href="#u4q2">U4-Q2 Three Pillars of Ingestion</a>
+      <a class="toc-link u4" href="#u4q3">U4-Q3 Pull vs Push Pattern</a>
+      <a class="toc-link u4" href="#u4q4">U4-Q4 SQL Database Ingestion</a>
+      <a class="toc-link u4" href="#u4q5">U4-Q5 REST API Ingestion</a>
+      <a class="toc-link u4" href="#u4q6">U4-Q6 Batch vs Streaming</a>
+      <a class="toc-link u4" href="#u4q7">U4-Q7 Change Data Capture (CDC)</a>
+      <a class="toc-link u4" href="#u4q8">U4-Q8 Schema Drift &amp; Evolution</a>
+      <a class="toc-link u4" href="#u4q9">U4-Q9 Light Transformations</a>
+      <a class="toc-link u4" href="#u4q10">U4-Q10 Key Stakeholders</a>
+      <a class="toc-link u5" href="#u5q1">U5-Q1 Serving – Final Stage</a>
+      <a class="toc-link u5" href="#u5q2">U5-Q2 Latency &amp; Architecture</a>
+      <a class="toc-link u5" href="#u5q3">U5-Q3 Governance, Security, Discoverability</a>
+      <a class="toc-link u5" href="#u5q4">U5-Q4 FinOps</a>
+      <a class="toc-link u5" href="#u5q5">U5-Q5 Star vs Snowflake Schema</a>
+      <a class="toc-link u5" href="#u5q6">U5-Q6 BI Tools as Translators</a>
+      <a class="toc-link u5" href="#u5q7">U5-Q7 Data Lakehouse</a>
+      <a class="toc-link u5" href="#u5q8">U5-Q8 Self-Service Analytics</a>
+      <a class="toc-link u5" href="#u5q9">U5-Q9 Training-Serving Skew</a>
+      <a class="toc-link u5" href="#u5q10">U5-Q10 Future of Data Engineering</a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════════════════════ UNIT 3 -->
+<div class="unit-header" id="unit3">
+  <div class="unit-dot" style="background:var(--unit3)"></div>
+  <h2>Unit 3 — Data Sources &amp; Storage Systems</h2>
+  <span style="background:rgba(240,165,0,0.12);border:1px solid var(--unit3);color:var(--unit3);">10 Questions</span>
+</div>
+
+<!-- U3 Q1 -->
+<div class="q-card" id="u3q1">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(240,165,0,0.15);color:var(--unit3);">Q1</span>
+    <div class="q-title">Discuss the significance of "Data Generation at Source" in the data engineering lifecycle. Why is understanding the origin of data considered a core principle?</div>
+  </div>
+  <div class="q-body">
+    <ul class="ans-list">
+      <li><b>Foundation of the entire pipeline:</b> Data generation at source is how raw data is born — its format, frequency, and conditions. Everything that follows — ingestion, storage, transformation — depends on this first step. Getting it wrong here causes permanent downstream damage.</li>
+      <li><b>"Garbage In, Expensive Garbage Everywhere Else":</b> If source data is poorly designed (inconsistent formats, missing fields, unreliable timestamps), every downstream system inherits those flaws. Cleaning bad source data costs far more than preventing it.</li>
+      <li><b>Source determines pipeline design:</b> Whether data comes in as real-time events or daily snapshots, whether it's structured or messy JSON — all of this dictates which ingestion tools, storage formats, and transformation strategies you use.</li>
+      <li><b>Source systems are built for operations, not analytics:</b> A transactional database (like MySQL for an e-commerce site) is optimized for fast reads and writes, not for batch exports. Engineers must understand these constraints before touching the data.</li>
+      <li><b>Collaboration with source owners is mandatory:</b> Because source systems belong to software/ops teams, data engineers must communicate regularly with them. Any schema change at source (a renamed column, a new table) can silently break entire pipelines if not coordinated.</li>
+      <li><b>Quality dimensions originate at source:</b> Accuracy, completeness, consistency, and timeliness — the four pillars of data quality — are all determined by how and where data is generated. You cannot fix what you cannot trace.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- U3 Q2 -->
+<div class="q-card" id="u3q2">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(240,165,0,0.15);color:var(--unit3);">Q2</span>
+    <div class="q-title">Compare and contrast Human-Generated, Machine-Generated, and System-to-System data sources.</div>
+  </div>
+  <div class="q-body">
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Aspect</th><th>Human-Generated</th><th>Machine-Generated</th><th>System-to-System</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Definition</td><td>Created by people via forms, clicks, reviews, or messages</td><td>Auto-produced by devices/sensors (IoT, logs, metrics)</td><td>Generated when systems talk to each other (APIs, CDC logs)</td></tr>
+          <tr><td>Structure</td><td>Unstructured or semi-structured</td><td>Semi-structured or structured</td><td>Highly structured, schema-driven</td></tr>
+          <tr><td>Volume</td><td>Low to medium</td><td>Very high (constant stream)</td><td>High, often continuous</td></tr>
+          <tr><td>Reliability</td><td>Prone to errors, missing fields, subjectivity</td><td>Generally consistent but can be noisy</td><td>Most reliable and mission-critical</td></tr>
+          <tr><td>Examples</td><td>Customer reviews, survey responses, social media posts</td><td>Temperature sensor readings, server CPU logs, GPS pings</td><td>Payment API responses, database replication logs, ERP sync</td></tr>
+          <tr><td>Main challenge</td><td>Inconsistency, incomplete data</td><td>Noise filtering, high volume handling</td><td>Schema versioning, latency management</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ans">In short, as you move from Human → Machine → System-to-System, data becomes more reliable, more structured, but also more business-critical — any failure in a system-to-system pipeline can directly impact operations.</p>
+  </div>
+</div>
+
+<!-- U3 Q3 -->
+<div class="q-card" id="u3q3">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(240,165,0,0.15);color:var(--unit3);">Q3</span>
+    <div class="q-title">Explain the difference between "State" and "Events" in data generation. Why is this distinction critical for modern data architectures?</div>
+  </div>
+  <div class="q-body">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Dimension</th><th>State</th><th>Events</th></tr></thead>
+        <tbody>
+          <tr><td>Definition</td><td>A snapshot of current truth at a specific moment</td><td>A record of something that happened (immutable fact)</td></tr>
+          <tr><td>Analogy</td><td>A photograph — captures now, not the journey</td><td>A diary entry — captures every single change over time</td></tr>
+          <tr><td>Storage behavior</td><td>Old value is overwritten; history is lost</td><td>New record is appended; full history is preserved</td></tr>
+          <tr><td>Example</td><td>Current bank balance: ₹5,000</td><td>Deposit ₹2,000 on Jan 1, Withdrawal ₹500 on Jan 3</td></tr>
+          <tr><td>Used in</td><td>Traditional RDBMS (PostgreSQL, MySQL)</td><td>Kafka, event-driven microservices, audit logs</td></tr>
+          <tr><td>Auditability</td><td>Difficult — you can't see what changed or when</td><td>Easy — full history is available for debugging and compliance</td></tr>
+          <tr><td>Modern use</td><td>Good for simple queries (what is the value now?)</td><td>Foundation for streaming architectures and real-time analytics</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Why it matters:</b> Modern systems (like those built on Apache Kafka) treat events as "first-class citizens." By replaying events, you can reconstruct any past state — making your system both auditable and time-travel capable.</div>
+  </div>
+</div>
+
+<!-- U3 Q4 -->
+<div class="q-card" id="u3q4">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(240,165,0,0.15);color:var(--unit3);">Q4</span>
+    <div class="q-title">Analyse the "Schema-on-Write" vs. "Schema-on-Read" approaches. When should a data engineer choose one over the other?</div>
+  </div>
+  <div class="q-body">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Aspect</th><th>Schema-on-Write</th><th>Schema-on-Read</th></tr></thead>
+        <tbody>
+          <tr><td>When does schema apply?</td><td>At ingestion time — data must match schema before being stored</td><td>At query time — data is stored raw, schema applied on read</td></tr>
+          <tr><td>Flexibility</td><td>Low — rigid, enforced structure</td><td>High — raw data stored as-is</td></tr>
+          <tr><td>Data quality guarantee</td><td>High — invalid data is rejected immediately</td><td>Low — bad data can sneak in silently</td></tr>
+          <tr><td>Ingestion speed</td><td>Slower (validation happens upfront)</td><td>Faster (dump and store)</td></tr>
+          <tr><td>Best for</td><td>Financial reports, regulatory dashboards, BI systems</td><td>ML exploration, IoT data, log files, data lakes</td></tr>
+          <tr><td>Technologies</td><td>PostgreSQL, Snowflake, BigQuery</td><td>S3, HDFS, Spark, Hive</td></tr>
+          <tr><td>Philosophy</td><td>"Structure first, store second"</td><td>"Store now, understand later"</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Modern Hybrid Approach:</b> Most real-world systems use a <b>Raw Zone</b> (Schema-on-Read) for initial ingestion and then transform the data into a <b>Curated Zone</b> (Schema-on-Write) for validated reporting. This gives you both speed and quality.</div>
+  </div>
+</div>
+
+<!-- U3 Q5 -->
+<div class="q-card" id="u3q5">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(240,165,0,0.15);color:var(--unit3);">Q5</span>
+    <div class="q-title">What are "Undercurrents" in the context of storage systems, and how have they shifted storage design from the Old Approach to the Modern Approach?</div>
+  </div>
+  <div class="q-body">
+    <ul class="ans-list">
+      <li><b>What are Undercurrents?</b> Undercurrents are long-term macro forces — like falling storage costs, cloud adoption, and data volume explosion — that invisibly reshape how storage systems are designed and operated over time.</li>
+      <li><b>Cost Undercurrent:</b> Storage costs have dropped dramatically (from dollars per GB to fractions of a cent). This enabled a shift from expensive, tightly coupled databases to cheap, distributed object storage like Amazon S3. There's no longer a business reason to delete data proactively.</li>
+      <li><b>Scalability Undercurrent:</b> As data volumes grew from GBs to petabytes, old single-server databases could no longer keep up. This pushed the industry toward distributed systems that scale horizontally across many cheap machines.</li>
+      <li><b>Cloud Undercurrent:</b> The shift to managed cloud services (AWS, GCP, Azure) decoupled storage from compute. You no longer need to buy hardware — you pay for exactly what you use, and the vendor handles maintenance.</li>
+      <li><b>Separation of Concerns:</b> The modern approach separates storage (cheap object stores) from compute (elastic query engines like Athena or Presto). In the old approach, both were bundled together in one expensive database — scaling one meant paying for the other.</li>
+    </ul>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Aspect</th><th>Old Approach</th><th>Modern Approach</th></tr></thead>
+        <tbody>
+          <tr><td>Storage type</td><td>Tightly coupled to RDBMS</td><td>Object storage (S3, GCS, ADLS)</td></tr>
+          <tr><td>Cost</td><td>High — pay per node</td><td>Low — pay per GB stored</td></tr>
+          <tr><td>Scalability</td><td>Vertical (bigger machine)</td><td>Horizontal (more nodes)</td></tr>
+          <tr><td>Schema</td><td>Rigid, predefined</td><td>Flexible, evolves over time</td></tr>
+          <tr><td>Location</td><td>On-premise data centers</td><td>Cloud-managed services</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- U3 Q6 -->
+<div class="q-card" id="u3q6">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(240,165,0,0.15);color:var(--unit3);">Q6</span>
+    <div class="q-title">Describe the "Raw Ingredients" of data storage systems and the role of serialization and compression.</div>
+  </div>
+  <div class="q-body">
+    <ul class="ans-list">
+      <li><b>HDD (Hard Disk Drive):</b> Provides large storage capacity at low cost. Uses spinning magnetic platters. Best for archival or cold storage where cost matters more than speed. Typical read speeds are around 100-200 MB/s.</li>
+      <li><b>SSD (Solid-State Drive):</b> Uses flash memory with no moving parts. Much faster than HDDs (up to 3,500 MB/s for NVMe SSDs), making it ideal for hot storage, caching, and transactional databases where low latency matters.</li>
+      <li><b>RAM (Random Access Memory):</b> Extremely fast (nanosecond access), used for in-memory databases and caching layers. The major downside is volatility — all data is lost the moment power goes off. Expensive per GB compared to HDDs/SSDs.</li>
+      <li><b>Serialization — Packing data efficiently:</b> Serialization converts in-memory data objects into a byte stream (a standard format) so they can be stored on disk or sent over a network. Common formats: <span class="chip">JSON</span> (human-readable but large), <span class="chip">Avro</span> (schema-embedded, great for streaming), <span class="chip">Protobuf</span> (Google's binary format — fast and small), <span class="chip">Parquet</span> (columnar, excellent for analytics).</li>
+      <li><b>Compression — Shrinking data footprint:</b> Compression algorithms (like Gzip or Snappy) reduce the physical size of data on disk. This saves storage costs and speeds up data scanning because less data needs to be read from disk. Snappy prioritizes speed; Gzip prioritizes compression ratio.</li>
+      <li><b>Networking &amp; CPU:</b> Networks connect storage nodes in distributed systems for replication and fault tolerance. CPUs handle query processing, data aggregation, and orchestration between the storage and compute layers.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- U3 Q7 -->
+<div class="q-card" id="u3q7">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(240,165,0,0.15);color:var(--unit3);">Q7</span>
+    <div class="q-title">Compare File Storage, Block Storage, and Object Storage. What makes Object Storage ideal for the cloud?</div>
+  </div>
+  <div class="q-body">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Aspect</th><th>File Storage</th><th>Block Storage</th><th>Object Storage</th></tr></thead>
+        <tbody>
+          <tr><td>Organization</td><td>Hierarchical directory tree (folders &amp; files)</td><td>Fixed-size raw blocks (e.g., 4 KB chunks)</td><td>Flat key-value store (no folder hierarchy)</td></tr>
+          <tr><td>Access method</td><td>File path traversal</td><td>Block address (like a hard drive)</td><td>HTTP/REST API (unique key per object)</td></tr>
+          <tr><td>Mutability</td><td>Files can be edited in-place</td><td>Blocks can be overwritten</td><td>Objects are immutable (rewrite = new version)</td></tr>
+          <tr><td>Best for</td><td>Shared file systems, NAS, home directories</td><td>OS boot disks, databases (requires low latency)</td><td>Data lakes, backups, ML datasets, large media files</td></tr>
+          <tr><td>Scalability</td><td>Limited by file system constraints</td><td>Limited by attached server</td><td>Virtually unlimited (petabytes+)</td></tr>
+          <tr><td>Examples</td><td>Amazon EFS, NFS, Windows File Share</td><td>Amazon EBS, Azure Disk</td><td>Amazon S3, Google GCS, Azure Blob</td></tr>
+          <tr><td>Cloud suitability</td><td>Moderate</td><td>Good for VMs</td><td>Excellent — built for cloud scale</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Why Object Storage dominates the cloud:</b> Each object includes both data and metadata. Objects are stored redundantly across multiple availability zones, giving very high durability (99.999999999% — "eleven nines"). It supports parallel reads/writes, enabling distributed query engines like Spark or Athena to process petabytes efficiently.</div>
+  </div>
+</div>
+
+<!-- U3 Q8 -->
+<div class="q-card" id="u3q8">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(240,165,0,0.15);color:var(--unit3);">Q8</span>
+    <div class="q-title">Detail the architecture and working principles of the Hadoop Distributed File System (HDFS).</div>
+  </div>
+  <div class="q-body">
+    <div class="flow-wrap">
+      <div class="flow-title">// HDFS Architecture — Master-Worker Model</div>
+      <svg viewBox="0 0 740 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:740px;display:block;margin:auto;">
+        <!-- Client -->
+        <rect x="290" y="10" width="160" height="54" rx="10" fill="#1c2030" stroke="#f0a500" stroke-width="2"/>
+        <text x="370" y="34" fill="#f0a500" font-size="13" font-weight="bold" text-anchor="middle">CLIENT</text>
+        <text x="370" y="52" fill="#8891aa" font-size="10" text-anchor="middle">User / Application</text>
+
+        <!-- Arrow client to namenode -->
+        <line x1="370" y1="64" x2="370" y2="100" stroke="#f0a500" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <polygon points="370,100 365,90 375,90" fill="#f0a500"/>
+        <text x="385" y="88" fill="#8891aa" font-size="9">metadata request</text>
+
+        <!-- NameNode -->
+        <rect x="240" y="104" width="260" height="70" rx="10" fill="#1c2030" stroke="#f0a500" stroke-width="2.5"/>
+        <text x="370" y="130" fill="#f0a500" font-size="14" font-weight="bold" text-anchor="middle">NAMENODE (Master)</text>
+        <text x="370" y="148" fill="#8891aa" font-size="10" text-anchor="middle">Stores metadata: file names, block locations,</text>
+        <text x="370" y="162" fill="#8891aa" font-size="10" text-anchor="middle">directory structure. Does NOT store actual data.</text>
+
+        <!-- Arrow NameNode to DataNodes -->
+        <line x1="280" y1="174" x2="120" y2="220" stroke="#5b9cf6" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <polygon points="120,220 125,209 132,216" fill="#5b9cf6"/>
+        <line x1="370" y1="174" x2="370" y2="220" stroke="#5b9cf6" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <polygon points="370,220 365,210 375,210" fill="#5b9cf6"/>
+        <line x1="460" y1="174" x2="620" y2="220" stroke="#5b9cf6" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <polygon points="620,220 613,213 620,208" fill="#5b9cf6"/>
+
+        <!-- DataNode 1 -->
+        <rect x="30" y="224" width="170" height="80" rx="10" fill="#1c2030" stroke="#5b9cf6" stroke-width="2"/>
+        <text x="115" y="248" fill="#5b9cf6" font-size="12" font-weight="bold" text-anchor="middle">DATANODE 1</text>
+        <text x="115" y="266" fill="#8891aa" font-size="9" text-anchor="middle">Block A | Block B</text>
+        <text x="115" y="280" fill="#8891aa" font-size="9" text-anchor="middle">Sends Heartbeat ♥</text>
+        <text x="115" y="294" fill="#8891aa" font-size="9" text-anchor="middle">to NameNode</text>
+
+        <!-- DataNode 2 -->
+        <rect x="285" y="224" width="170" height="80" rx="10" fill="#1c2030" stroke="#5b9cf6" stroke-width="2"/>
+        <text x="370" y="248" fill="#5b9cf6" font-size="12" font-weight="bold" text-anchor="middle">DATANODE 2</text>
+        <text x="370" y="266" fill="#8891aa" font-size="9" text-anchor="middle">Block B | Block C</text>
+        <text x="370" y="280" fill="#8891aa" font-size="9" text-anchor="middle">Sends Heartbeat ♥</text>
+        <text x="370" y="294" fill="#8891aa" font-size="9" text-anchor="middle">to NameNode</text>
+
+        <!-- DataNode 3 -->
+        <rect x="540" y="224" width="170" height="80" rx="10" fill="#1c2030" stroke="#5b9cf6" stroke-width="2"/>
+        <text x="625" y="248" fill="#5b9cf6" font-size="12" font-weight="bold" text-anchor="middle">DATANODE 3</text>
+        <text x="625" y="266" fill="#8891aa" font-size="9" text-anchor="middle">Block A | Block C</text>
+        <text x="625" y="280" fill="#8891aa" font-size="9" text-anchor="middle">Sends Heartbeat ♥</text>
+        <text x="625" y="294" fill="#8891aa" font-size="9" text-anchor="middle">to NameNode</text>
+
+        <!-- Replication label -->
+        <text x="370" y="330" fill="#4ec994" font-size="10" text-anchor="middle">↑ Each block replicated 3× across different nodes for fault tolerance</text>
+      </svg>
+    </div>
+    <ul class="ans-list">
+      <li><b>Master-Slave Architecture:</b> HDFS uses a single NameNode (master) and multiple DataNodes (slaves/workers). This design separates metadata management from actual data storage.</li>
+      <li><b>NameNode role:</b> Stores the file system tree — all file names, directory structures, and the mapping of which blocks belong to which file, and where those blocks live on which DataNodes. It never stores data itself.</li>
+      <li><b>DataNode role:</b> These are the worker machines that physically store data blocks and serve read/write requests from clients. They continuously send a "Heartbeat" signal to the NameNode every few seconds to prove they're alive.</li>
+      <li><b>Block-based storage:</b> Every file is split into large blocks — typically 128 MB or 256 MB each. For a 1 GB file, that's roughly 8 blocks. Large block sizes minimize the overhead of metadata management.</li>
+      <li><b>Replication for fault tolerance:</b> Each block is replicated across 3 different DataNodes by default. So if one machine fails or goes offline, the system can still serve the data from the remaining two replicas — ensuring high availability.</li>
+      <li><b>Designed for streaming access:</b> HDFS was built for write-once, read-many workloads (like MapReduce jobs), not for random access or low-latency queries. It shines at processing very large files sequentially.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- U3 Q9 -->
+<div class="q-card" id="u3q9">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(240,165,0,0.15);color:var(--unit3);">Q9</span>
+    <div class="q-title">Distinguish between Cache systems and Memory-Based storage systems. What are the risks associated with these technologies?</div>
+  </div>
+  <div class="q-body">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Aspect</th><th>Cache System</th><th>Memory-Based Storage</th></tr></thead>
+        <tbody>
+          <tr><td>Primary purpose</td><td>Accelerate reads by temporarily storing a hot subset of data</td><td>Use RAM as the primary, full data store for ultra-fast analytics</td></tr>
+          <tr><td>Data scope</td><td>Partial — only frequently accessed items are cached</td><td>Full — entire dataset lives in memory</td></tr>
+          <tr><td>Durability</td><td>Volatile — acts as a shortcut, not the source of truth</td><td>Volatile unless backed by disk checkpoints or replication</td></tr>
+          <tr><td>When data is lost</td><td>On eviction (LRU/LFU policy) or server restart</td><td>On restart, unless persistence is configured</td></tr>
+          <tr><td>Example tools</td><td>Redis (as cache), Memcached</td><td>SAP HANA, Apache Spark in-memory mode, Redis as primary store</td></tr>
+          <tr><td>Typical use case</td><td>Session storage, API rate-limit counters, reducing DB load</td><td>Real-time fraud detection, financial trading, gaming leaderboards</td></tr>
+          <tr><td>Cost</td><td>Moderate (only partial data in RAM)</td><td>High — RAM is expensive compared to disk</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sec-label">// Risks</div>
+    <ul class="ans-list">
+      <li><b>Cache Invalidation Problem:</b> Keeping the cache consistent with the source database is notoriously difficult. If the database updates a record but the cache still holds the old value, consumers read stale data — this is a famous engineering challenge.</li>
+      <li><b>Data loss on failure:</b> Since RAM is volatile, any power cut or process crash wipes all in-memory data unless a backup strategy (like periodic snapshots or write-ahead logs) is in place.</li>
+      <li><b>Cost constraints:</b> RAM is 50–100× more expensive per GB than SSDs. Scaling an in-memory database to terabytes becomes prohibitively expensive for most organizations.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- U3 Q10 -->
+<div class="q-card" id="u3q10">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(240,165,0,0.15);color:var(--unit3);">Q10</span>
+    <div class="q-title">Outline the modern "Storage Abstractions" (Data Lake, Warehouse, Lakehouse, Platform) and the factors an engineer must consider when choosing between them.</div>
+  </div>
+  <div class="q-body">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Abstraction</th><th>Description</th><th>Best For</th><th>Storage Type</th></tr></thead>
+        <tbody>
+          <tr><td>Data Warehouse</td><td>Centralized, structured store for OLAP analytical queries; schema enforced, high quality</td><td>BI dashboards, business reporting, executive metrics</td><td>Proprietary columnar (Snowflake, Redshift)</td></tr>
+          <tr><td>Data Lake</td><td>Stores raw data in any format — structured, semi-structured, unstructured — cheaply</td><td>ML experiments, archival, exploratory data science</td><td>Cloud object storage (S3, GCS)</td></tr>
+          <tr><td>Data Lakehouse</td><td>Hybrid: cheap lake storage + warehouse features (ACID, schema, time travel)</td><td>Teams wanting one system for both engineering and BI</td><td>Object storage + Open Table Format (Delta/Iceberg)</td></tr>
+          <tr><td>Data Platform</td><td>Fully integrated ecosystem of tools tightly coupled with storage — "one-stop shop"</td><td>Large enterprises needing end-to-end managed solutions</td><td>Varies (often cloud-native managed service)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sec-label">// Key Decision Factors</div>
+    <ul class="ans-list">
+      <li><b>Use case clarity:</b> If all your users are BI analysts, a warehouse is simplest. If your team includes ML engineers who need raw data, a lake or lakehouse is more appropriate.</li>
+      <li><b>Update patterns:</b> Warehouses handle bulk updates well. For streaming upserts and deletes (e.g., GDPR requests), a Lakehouse with Delta Lake or Apache Iceberg is essential.</li>
+      <li><b>Financial cost:</b> Object storage (lake) is 10–50× cheaper than warehouse storage per GB. If you have petabytes, the cost difference is enormous. However, warehouse query costs are often lower per query due to optimization.</li>
+      <li><b>Separation of storage and compute:</b> Modern abstractions (Lakehouse) allow you to use different compute engines on the same data — Spark for engineering, Trino for BI. This avoids vendor lock-in and optimizes cost.</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════ UNIT 4 -->
+<div class="unit-header" id="unit4">
+  <div class="unit-dot" style="background:var(--unit4)"></div>
+  <h2>Unit 4 — Data Ingestion</h2>
+  <span style="background:rgba(91,156,246,0.12);border:1px solid var(--unit4);color:var(--unit4);">10 Questions</span>
+</div>
+
+<!-- U4 Q1 -->
+<div class="q-card" id="u4q1">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(91,156,246,0.15);color:var(--unit4);">Q1</span>
+    <div class="q-title">Define data ingestion and discuss the core philosophy of "Moving vs. Integrating" within the data engineering lifecycle.</div>
+  </div>
+  <div class="q-body">
+    <ul class="ans-list blue">
+      <li><b>What is Data Ingestion?</b> It is the process of moving data from source systems — such as production databases, IoT sensors, REST APIs, or third-party SaaS platforms — into a centralized storage and processing environment (like a data lake or warehouse).</li>
+      <li><b>Not just "copy-paste":</b> The phrase "Moving vs. Integrating" captures the philosophy that ingestion is a tactical, intentional boundary-crossing. You're not just duplicating files — you're extracting data from a system that wasn't designed for your use case and landing it in a form that supports analytics or ML.</li>
+      <li><b>Source systems are "brittle":</b> Production databases (like the MySQL powering an e-commerce website) are optimized for fast transactional reads and writes. Running heavy analytical queries on them directly can degrade performance, slow down the application, and upset the source system owners.</li>
+      <li><b>The principle of minimal impact:</b> Good ingestion extracts data with the least disruption possible. This means reading from replicas, using CDC (transaction log tailing), or scheduling batch jobs during off-peak hours.</li>
+      <li><b>Integration means transformation begins:</b> Once data crosses the boundary into your system, ingestion is also responsible for light transformations — type casting, format conversion, metadata tagging — to make data usable for downstream consumers.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- U4 Q2 -->
+<div class="q-card" id="u4q2">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(91,156,246,0.15);color:var(--unit4);">Q2</span>
+    <div class="q-title">Explain the three "Pillars of Production-Grade Ingestion": Reliability, Scalability, and Efficiency.</div>
+  </div>
+  <div class="q-body">
+    <ul class="ans-list blue">
+      <li><b>Pillar 1 — Reliability ("No Data Left Behind"):</b> The system must handle failures gracefully. This includes automatic retries after network failures, idempotency (running the same job twice doesn't double-write records), and robust alerting so engineers are notified the moment something breaks rather than discovering it days later.</li>
+      <li><b>Dead-Letter Queues (DLQs):</b> Corrupt or malformed records that can't be processed shouldn't halt the entire pipeline. They're routed to a DLQ for later inspection and reprocessing — a "quarantine" approach that keeps data flowing.</li>
+      <li><b>Pillar 2 — Scalability (handling firehose data):</b> Pipelines must scale to accommodate data volume growth. Horizontal scaling (adding more machines rather than one big server) is the preferred approach. Apache Kafka acts as a buffer (backpressure handler) when sources emit data faster than the destination can absorb it.</li>
+      <li><b>Pillar 3 — Efficiency (speed + cost):</b> Efficiency means doing more with less. Key techniques: compression (Gzip/Snappy reduce data size by 60-90% in transit), incremental loading (only fetching rows that changed since the last run instead of re-copying entire tables), and columnar formats (Parquet) that allow query engines to skip irrelevant columns.</li>
+      <li><b>Why all three matter together:</b> A pipeline that's reliable but not scalable will collapse under load. A fast pipeline with no reliability will silently drop records. All three pillars must coexist for production-grade ingestion that you'd actually trust your business decisions on.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- U4 Q3 -->
+<div class="q-card" id="u4q3">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(91,156,246,0.15);color:var(--unit4);">Q3</span>
+    <div class="q-title">Compare and contrast the Pull Pattern and the Push Pattern in data ingestion.</div>
+  </div>
+  <div class="q-body">
+    <div class="tbl-wrap u4-tbl">
+      <table>
+        <thead><tr><th>Aspect</th><th>Pull Pattern</th><th>Push Pattern</th></tr></thead>
+        <tbody>
+          <tr><td>Who initiates?</td><td>Ingestion pipeline (consumer) — it "fetches" data on a schedule</td><td>Source system (producer) — it "sends" data the moment an event occurs</td></tr>
+          <tr><td>Timing</td><td>Scheduled / periodic (e.g., every hour)</td><td>Real-time / event-driven (as soon as something happens)</td></tr>
+          <tr><td>Latency</td><td>High — data is only as fresh as the last scheduled run</td><td>Low — data arrives in milliseconds</td></tr>
+          <tr><td>Mechanism</td><td>SQL queries (SELECT * WHERE updated_at &gt; last_run), API polling</td><td>Webhooks, event streams, Kafka producers</td></tr>
+          <tr><td>Load on source</td><td>Predictable — happens at defined times</td><td>Unpredictable — destination must handle sudden traffic spikes</td></tr>
+          <tr><td>Complexity</td><td>Simpler to implement and reason about</td><td>More complex — requires always-on endpoints, backpressure handling</td></tr>
+          <tr><td>Best for</td><td>Nightly reports, daily batch jobs, API rate-limited sources</td><td>Real-time dashboards, fraud detection, live inventory tracking</td></tr>
+          <tr><td>Example</td><td>Airflow job pulling sales data every night at 2am</td><td>Stripe webhook pushing payment events to your pipeline instantly</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- U4 Q4 -->
+<div class="q-card" id="u4q4">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(91,156,246,0.15);color:var(--unit4);">Q4</span>
+    <div class="q-title">Detail the step-by-step process for ingesting data from a SQL Database.</div>
+  </div>
+  <div class="q-body">
+    <div class="flow-wrap">
+      <div class="flow-title">// SQL Database Ingestion — Step-by-Step Flow</div>
+      <svg viewBox="0 0 680 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:auto;">
+        <defs>
+          <marker id="arr4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#5b9cf6"/>
+          </marker>
+        </defs>
+        <!-- Boxes -->
+        <rect x="5" y="20" width="92" height="50" rx="8" fill="#1c2030" stroke="#5b9cf6" stroke-width="1.5"/>
+        <text x="51" y="42" fill="#5b9cf6" font-size="9" font-weight="bold" text-anchor="middle">1. CONNECT</text>
+        <text x="51" y="56" fill="#8891aa" font-size="8" text-anchor="middle">Secure read-only</text>
+        <text x="51" y="66" fill="#8891aa" font-size="8" text-anchor="middle">connection (VPC)</text>
+
+        <line x1="97" y1="45" x2="114" y2="45" stroke="#5b9cf6" stroke-width="1.5" marker-end="url(#arr4)"/>
+
+        <rect x="115" y="20" width="92" height="50" rx="8" fill="#1c2030" stroke="#5b9cf6" stroke-width="1.5"/>
+        <text x="161" y="42" fill="#5b9cf6" font-size="9" font-weight="bold" text-anchor="middle">2. STRATEGY</text>
+        <text x="161" y="56" fill="#8891aa" font-size="8" text-anchor="middle">Full / Incremental</text>
+        <text x="161" y="66" fill="#8891aa" font-size="8" text-anchor="middle">/ CDC</text>
+
+        <line x1="207" y1="45" x2="224" y2="45" stroke="#5b9cf6" stroke-width="1.5" marker-end="url(#arr4)"/>
+
+        <rect x="225" y="20" width="92" height="50" rx="8" fill="#1c2030" stroke="#5b9cf6" stroke-width="1.5"/>
+        <text x="271" y="42" fill="#5b9cf6" font-size="9" font-weight="bold" text-anchor="middle">3. EXTRACT</text>
+        <text x="271" y="56" fill="#8891aa" font-size="8" text-anchor="middle">Run query or</text>
+        <text x="271" y="66" fill="#8891aa" font-size="8" text-anchor="middle">read log</text>
+
+        <line x1="317" y1="45" x2="334" y2="45" stroke="#5b9cf6" stroke-width="1.5" marker-end="url(#arr4)"/>
+
+        <rect x="335" y="20" width="92" height="50" rx="8" fill="#1c2030" stroke="#5b9cf6" stroke-width="1.5"/>
+        <text x="381" y="42" fill="#5b9cf6" font-size="9" font-weight="bold" text-anchor="middle">4. SERIALIZE</text>
+        <text x="381" y="56" fill="#8891aa" font-size="8" text-anchor="middle">Convert to</text>
+        <text x="381" y="66" fill="#8891aa" font-size="8" text-anchor="middle">Parquet / Avro</text>
+
+        <line x1="427" y1="45" x2="444" y2="45" stroke="#5b9cf6" stroke-width="1.5" marker-end="url(#arr4)"/>
+
+        <rect x="445" y="20" width="92" height="50" rx="8" fill="#1c2030" stroke="#5b9cf6" stroke-width="1.5"/>
+        <text x="491" y="42" fill="#5b9cf6" font-size="9" font-weight="bold" text-anchor="middle">5. LAND</text>
+        <text x="491" y="56" fill="#8891aa" font-size="8" text-anchor="middle">Write to raw</text>
+        <text x="491" y="66" fill="#8891aa" font-size="8" text-anchor="middle">zone / S3</text>
+
+        <line x1="537" y1="45" x2="554" y2="45" stroke="#5b9cf6" stroke-width="1.5" marker-end="url(#arr4)"/>
+
+        <rect x="555" y="20" width="115" height="50" rx="8" fill="#1c2030" stroke="#5b9cf6" stroke-width="1.5"/>
+        <text x="612" y="42" fill="#5b9cf6" font-size="9" font-weight="bold" text-anchor="middle">6. UPDATE META</text>
+        <text x="612" y="56" fill="#8891aa" font-size="8" text-anchor="middle">Log row counts,</text>
+        <text x="612" y="66" fill="#8891aa" font-size="8" text-anchor="middle">high-water mark</text>
+      </svg>
+    </div>
+    <ul class="ans-list blue">
+      <li><b>Step 1 — Establish secure connectivity:</b> Create a read-only service account and connect through the firewall via VPCs or SSH tunnels. Never use admin credentials for ingestion jobs — follow the Principle of Least Privilege.</li>
+      <li><b>Step 2 — Choose ingestion strategy:</b> Full Load copies the entire table (safe but slow and heavy). Incremental Load only fetches rows where <span class="chip blue">updated_at &gt; last_run_timestamp</span>. CDC (Change Data Capture) tails transaction logs — the best option for real-time sync with minimal source load.</li>
+      <li><b>Step 3 — Extract data:</b> Execute the query or log read. For large tables, use keyset pagination to fetch results in manageable chunks rather than one massive query.</li>
+      <li><b>Step 4 — Serialize to a portable format:</b> Convert the raw rows into Parquet or Avro. This reduces storage size by up to 90% and allows columnar query engines to skip irrelevant columns entirely.</li>
+      <li><b>Step 5 — Transit and land:</b> Transfer the serialized files to the Raw Zone of your data lake (e.g., S3). Partitioned by date — <span class="chip blue">year/month/day/</span> — for efficient downstream querying via partition pruning.</li>
+      <li><b>Step 6 — Update metadata / high-water mark:</b> Record the job's success in a metadata table: row counts ingested, job duration, and the timestamp/ID of the last record processed. This high-water mark is used as the starting point for the next incremental run.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- U4 Q5 -->
+<div class="q-card" id="u4q5">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(91,156,246,0.15);color:var(--unit4);">Q5</span>
+    <div class="q-title">Discuss the unique challenges and steps involved in ingesting data from a REST API.</div>
+  </div>
+  <div class="q-body">
+    <ul class="ans-list blue">
+      <li><b>Authentication:</b> APIs require proof of identity before returning data. This is handled via API Keys (simple bearer tokens in the request header) or OAuth 2.0 (token refresh flows for user-level permissions). Tokens must be stored securely in vaults (not hardcoded in scripts).</li>
+      <li><b>Pagination — the "scrolling" problem:</b> APIs never return all records at once (imagine an API sending 50 million rows in one response). Engineers must write pagination loops using cursor tokens, page numbers, or offset-limit parameters. Missing a page silently drops records.</li>
+      <li><b>Rate Limiting — the "too many requests" wall:</b> Most APIs cap requests (e.g., 100 calls/minute). Exceeding this returns a 429 error. The solution is Exponential Backoff: wait 1s, then 2s, then 4s, then 8s between retries. This prevents hammering the API while eventually succeeding.</li>
+      <li><b>Schema Drift detection:</b> Third-party APIs evolve constantly. A field that was called <span class="chip blue">user_id</span> might be renamed to <span class="chip blue">customer_id</span> in the next version. Engineers must implement schema validation on every API response to catch silent changes before they break downstream pipelines.</li>
+      <li><b>Preserving the raw response:</b> Always save the raw JSON payload to the landing zone before any transformation. This preserves the "source of truth" and allows reprocessing if transformation logic changes later — a practice called "raw-first" ingestion.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- U4 Q6 -->
+<div class="q-card" id="u4q6">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(91,156,246,0.15);color:var(--unit4);">Q6</span>
+    <div class="q-title">Analyse the differences between Batch and Streaming Ingestion in terms of complexity, cost, and resource usage.</div>
+  </div>
+  <div class="q-body">
+    <div class="tbl-wrap u4-tbl">
+      <table>
+        <thead><tr><th>Dimension</th><th>Batch Ingestion</th><th>Streaming Ingestion</th></tr></thead>
+        <tbody>
+          <tr><td>Data model</td><td>Bounded — finite collection of records gathered over a time window</td><td>Unbounded — continuous, never-ending flow of individual events</td></tr>
+          <tr><td>Latency</td><td>High — data is only as fresh as the last batch run (hours/days old)</td><td>Low — events arrive in milliseconds to seconds</td></tr>
+          <tr><td>Complexity</td><td>Simple — schedule a job, wait for it to finish, done</td><td>High — out-of-order events, late arrivals, exactly-once guarantees</td></tr>
+          <tr><td>Cost</td><td>Low — compute only runs during the job window</td><td>High — infrastructure runs 24/7 even during quiet periods</td></tr>
+          <tr><td>Resource usage</td><td>Spiky — high CPU during run, zero when idle</td><td>Smooth — constant moderate CPU/memory consumption</td></tr>
+          <tr><td>Error handling</td><td>Easy — re-run the failed batch</td><td>Hard — replaying a stream requires careful offset management</td></tr>
+          <tr><td>Throughput</td><td>High — optimized for bulk volume</td><td>Medium — optimized for low latency, not bulk throughput</td></tr>
+          <tr><td>Tools</td><td>Apache Spark, Airflow, dbt batch runs</td><td>Apache Kafka, Apache Flink, AWS Kinesis</td></tr>
+          <tr><td>Use case</td><td>Nightly data warehouse loads, monthly billing</td><td>Fraud detection, live sports scores, Uber driver tracking</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Lambda Architecture</b> uses both: streaming for real-time results and batch for accuracy correction, combining the strengths of each approach.</div>
+  </div>
+</div>
+
+<!-- U4 Q7 -->
+<div class="q-card" id="u4q7">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(91,156,246,0.15);color:var(--unit4);">Q7</span>
+    <div class="q-title">What is Change Data Capture (CDC), and why is it considered a superior hybrid method for database ingestion?</div>
+  </div>
+  <div class="q-body">
+    <ul class="ans-list blue">
+      <li><b>What is CDC?</b> CDC (Change Data Capture) treats a static relational database like a live event stream by "tailing" its transaction log — the WAL (Write-Ahead Log) in PostgreSQL or the Binlog in MySQL. Every INSERT, UPDATE, and DELETE written to the database is captured as an event and streamed downstream.</li>
+      <li><b>Advantage 1 — Near-zero impact on source:</b> Standard batch SQL queries (SELECT * WHERE updated_at &gt; ...) compete with application reads and writes on the same server, risking slowdowns. CDC reads log files from disk — a side-channel that has almost zero performance impact on the running application.</li>
+      <li><b>Advantage 2 — Captures DELETEs:</b> Incremental batch queries can only detect new or updated rows. Deleted rows simply vanish with no trace. CDC reads the "Delete" operation from the log and can replicate that deletion to the warehouse — ensuring the analytics replica stays perfectly in sync.</li>
+      <li><b>Advantage 3 — Real-time synchronization:</b> CDC enables sub-second data freshness, making it ideal for zero-downtime database migrations, keeping Elasticsearch search indexes in sync, and powering real-time operational dashboards.</li>
+      <li><b>Tools:</b> Debezium is the most popular open-source CDC connector. It reads logs from MySQL, PostgreSQL, MongoDB and publishes events to Apache Kafka topics — a clean, production-proven pattern for modern data platforms.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- U4 Q8 -->
+<div class="q-card" id="u4q8">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(91,156,246,0.15);color:var(--unit4);">Q8</span>
+    <div class="q-title">Explain the importance of "Schema Drift" and "Schema Evolution" in maintaining healthy pipelines.</div>
+  </div>
+  <div class="q-body">
+    <ul class="ans-list blue">
+      <li><b>What is Schema Drift?</b> Schema Drift is the silent enemy of data pipelines. It happens when an upstream software engineer modifies the source system — renaming a column, changing a data type from INTEGER to STRING, or deleting a field entirely — without informing the data team. The next time your ingestion job runs, it crashes or silently produces wrong data.</li>
+      <li><b>Real-world impact:</b> Imagine a billing system renames the column <span class="chip blue">amount_usd</span> to <span class="chip blue">amount_cents</span>. Your pipeline still loads it into a "USD" column in the warehouse. Now every revenue report shows 100× inflated numbers. This destroys executive trust and could lead to wrong business decisions.</li>
+      <li><b>Handling Schema Drift — Option 1 (Manual Full Stop):</b> The safest approach: break the pipeline intentionally the moment a schema change is detected. Alert engineers to manually validate and update mappings before restarting. Ensures data quality but creates operational overhead.</li>
+      <li><b>Handling Schema Drift — Option 2 (Automatic Schema Evolution):</b> Modern formats like Avro (with a Schema Registry) and Delta Lake support automatic detection of new or changed columns. New columns are auto-added to the target table; deleted columns are null-filled. This allows pipelines to continue running with minimal disruption.</li>
+      <li><b>Backward Compatibility principle:</b> When evolving a schema, old consumers (existing reports and queries) must not break. Adding a nullable column is backward compatible. Renaming or deleting a required column is not. Engineers must version schemas and coordinate with consumers before making breaking changes.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- U4 Q9 -->
+<div class="q-card" id="u4q9">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(91,156,246,0.15);color:var(--unit4);">Q9</span>
+    <div class="q-title">Discuss the role of "Light Transformations" during the ingestion phase and why they are necessary.</div>
+  </div>
+  <div class="q-body">
+    <ul class="ans-list blue">
+      <li><b>What are Light Transformations?</b> These are lightweight, non-destructive changes applied to data as it crosses into your system — not full ETL transformations, but just enough to make the data machine-friendly, secure, and traceable. Heavy business logic transformations happen later in dedicated transformation layers.</li>
+      <li><b>Format Conversion:</b> Converting raw JSON (text-heavy, verbose) to columnar formats like Parquet or binary formats like Avro. This can reduce storage size by 80-90% and dramatically speeds up downstream SQL queries because column-oriented storage allows query engines to skip entire columns they don't need.</li>
+      <li><b>Metadata Stamping:</b> Adding system columns that don't exist in the source: <span class="chip blue">ingested_at_utc</span> (when was this row ingested), <span class="chip blue">source_system_id</span> (which system did this come from), <span class="chip blue">batch_id</span> (which pipeline run produced this). These are invaluable for debugging and data lineage tracing.</li>
+      <li><b>Data Type Casting:</b> Source systems often store numbers as strings (e.g., a price field coming as <span class="chip blue">"99.99"</span>). Casting these to proper numeric types (FLOAT, DECIMAL) at ingestion time prevents type errors from propagating into downstream transformations and reports.</li>
+      <li><b>Privacy Masking — the ethical obligation:</b> PII (Personally Identifiable Information) like email addresses, phone numbers, and national IDs should never be stored in raw form in a data lake accessible to analysts. During ingestion, these fields are hashed or tokenized — converting <span class="chip blue">user@email.com</span> into <span class="chip blue">alb2c3d4</span> — so the data retains analytical utility without exposing private information.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- U4 Q10 -->
+<div class="q-card" id="u4q10">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(91,156,246,0.15);color:var(--unit4);">Q10</span>
+    <div class="q-title">Identify the key stakeholders a Data Engineer works with during ingestion and their primary concerns.</div>
+  </div>
+  <div class="q-body">
+    <div class="tbl-wrap u4-tbl">
+      <table>
+        <thead><tr><th>Stakeholder</th><th>Who They Are</th><th>Primary Concern</th><th>What Data Engineers Must Do</th></tr></thead>
+        <tbody>
+          <tr><td>Source System Owners</td><td>Software engineers or DBAs who own the production database or app</td><td>"Don't break my database — keep your queries light"</td><td>Use read replicas, schedule jobs off-peak, avoid full scans, use CDC</td></tr>
+          <tr><td>Security &amp; Compliance Officers</td><td>Legal/IT security teams ensuring regulatory adherence</td><td>"Encrypt everything, mask PII, comply with GDPR/CCPA"</td><td>Implement TLS in transit, at-rest encryption, data masking at ingestion</td></tr>
+          <tr><td>Downstream Consumers</td><td>Data scientists, ML engineers, and BI analysts</td><td>"Give me fresh, accurate, granular data — and tell me when it changes"</td><td>Document data freshness SLAs, maintain schema consistency, send alerts on failures</td></tr>
+          <tr><td>DevOps / SREs</td><td>Infrastructure and platform reliability engineers</td><td>"How does this scale? What's the cost? Will it fail at 3am?"</td><td>Provide runbooks, autoscaling configs, cost estimates, on-call alerting</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>The data engineer as bridge:</b> Each stakeholder has conflicting interests — source owners want minimal load while consumers want maximum freshness. The data engineer's job is to find the right technical balance (CDC, incremental loads, read replicas) that satisfies all parties without anyone feeling like they've compromised.</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════ UNIT 5 -->
+<div class="unit-header" id="unit5">
+  <div class="unit-dot" style="background:var(--unit5)"></div>
+  <h2>Unit 5 — Data Serving</h2>
+  <span style="background:rgba(78,201,148,0.12);border:1px solid var(--unit5);color:var(--unit5);">10 Questions</span>
+</div>
+
+<!-- U5 Q1 -->
+<div class="q-card" id="u5q1">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(78,201,148,0.15);color:var(--unit5);">Q1</span>
+    <div class="q-title">Discuss "Serving" as the final stage of the Data Engineering Lifecycle and the critical role of trust and data quality.</div>
+  </div>
+  <div class="q-body">
+    <ul class="ans-list green">
+      <li><b>What is Serving?</b> Serving is the final mile of the data engineering lifecycle — the stage where all the effort of generating, ingesting, storing, and transforming data is finally realized as value for an end user. Whether that's a CEO reading a dashboard, a data scientist training a model, or a customer seeing a product recommendation, serving is when data becomes a decision or action.</li>
+      <li><b>Trust is the most fragile asset:</b> You can build a technically perfect pipeline, but if one dashboard shows a wrong number — even once — executives will question every number you produce for months. Trust takes years to build and minutes to destroy. This is why quality cannot be an afterthought in the serving layer.</li>
+      <li><b>Data Contracts — the formalized "promise":</b> A Data Contract is a formal agreement between data producers (software/app teams) and data consumers (data engineers and analysts). It specifies what columns will exist, their types, their update frequency, and who to contact if something changes. A broken contract (like changing a currency column from USD to Cents without notice) can silently cause reports to show 100× inflated revenue.</li>
+      <li><b>Circuit Breakers — automated guardians:</b> Modern serving layers implement circuit breakers — automated checks that halt data flow the moment an unauthorized schema change, null rate spike, or statistical anomaly is detected. Instead of serving bad data, the system stops and alerts the team, protecting downstream consumers.</li>
+      <li><b>"Garbage In, Garbage Out" is the supreme law:</b> No amount of sophisticated ML models, beautiful dashboards, or clever aggregations can salvage fundamentally bad source data. The serving layer enforces this law by being the last line of quality defense before data reaches human or machine consumers.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- U5 Q2 -->
+<div class="q-card" id="u5q2">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(78,201,148,0.15);color:var(--unit5);">Q2</span>
+    <div class="q-title">Explain how performance and latency requirements dictate the architecture of a data serving layer.</div>
+  </div>
+  <div class="q-body">
+    <div class="tbl-wrap u5-tbl">
+      <table>
+        <thead><tr><th>Latency Category</th><th>Response Time</th><th>Storage Type</th><th>Architecture</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td>High Latency (Cold)</td><td>Minutes to Hours</td><td>Cold Storage — S3, Glacier, GCS nearline</td><td>Batch SQL queries on a warehouse; scheduled report generation</td><td>Monthly tax reports, annual compliance audits, year-end financial statements</td></tr>
+          <tr><td>Medium Latency (Warm)</td><td>Seconds to Minutes</td><td>Warm Storage — columnar warehouse (Snowflake, BigQuery)</td><td>OLAP queries with pre-computed aggregations and materialized views</td><td>Daily sales dashboards, weekly KPI reports, BI analytics</td></tr>
+          <tr><td>Low Latency (Hot)</td><td>Milliseconds</td><td>Hot Storage — Redis, in-memory caches, Feature Stores</td><td>Pre-computed results served via API; real-time message buses (Kafka)</td><td>Netflix recommendations, Uber driver location, stock price tickers, fraud scoring</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="ans-list green">
+      <li><b>The business drives the architecture:</b> If a user expects results in under 200ms (web application), you cannot run a batch query against a warehouse. The serving architecture must be designed backward from the latency SLA (Service Level Agreement).</li>
+      <li><b>Hot storage (Redis, Feature Stores):</b> Data is pre-computed and stored in-memory. When a request comes in, the answer is already there. Used for ML inference serving, recommendation engines, and real-time personalization where the cost of computing the answer at query time is too high.</li>
+      <li><b>Cold storage for cost savings:</b> Not all data needs to be hot. Archive data that's accessed rarely (monthly audits, historical compliance reports) on cheap cold storage. Serving it may take minutes, but since nobody is waiting anxiously, that's perfectly acceptable — and much cheaper.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- U5 Q3 -->
+<div class="q-card" id="u5q3">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(78,201,148,0.15);color:var(--unit5);">Q3</span>
+    <div class="q-title">Analyse the importance of Data Governance, Security, and Discoverability in serving data.</div>
+  </div>
+  <div class="q-body">
+    <ul class="ans-list green">
+      <li><b>Why serving is a high-risk activity:</b> When you serve data, it reaches human eyes and machine models. This is when privacy violations, regulatory breaches, or misinformation actually happen. The risks are real: GDPR fines up to €20 million, reputational damage, and broken user trust if PII is improperly exposed.</li>
+      <li><b>Role-Based Access Control (RBAC):</b> Not every employee should see every column. RBAC enforces that users only access data relevant to their role. A marketing analyst can see "Total Spend by Region" but not the individual customer's credit card numbers. An HR manager sees salary ranges but not individual performance reviews of other departments. Access is granted per role, not per person — making it scalable and auditable.</li>
+      <li><b>Data Masking for PII protection:</b> Even within an allowed dataset, sensitive columns (email, phone, SSN) should be masked before reaching the analyst. Techniques include tokenization (replacing PII with a non-reversible token), dynamic masking (showing full data to admins, masked data to analysts), and column-level encryption.</li>
+      <li><b>Discoverability — "data that nobody can find has no value":</b> A data lake with 50,000 tables is useless if analysts spend 80% of their time figuring out which table has what data. Data Catalogues (like Apache Atlas, Amundsen, or DataHub) solve this by providing a searchable index of every table — including column descriptions, update frequency, data owner contacts, and usage statistics.</li>
+      <li><b>Customer Churn — a concrete discoverability example:</b> If a data scientist wants to build a churn model, they need to find the right "Customer Churn" table in the catalogue, understand what each column means, see when it was last updated, verify it's certified/trusted, and trace its lineage to confirm it comes from the right source system — all without writing a single line of code.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- U5 Q4 -->
+<div class="q-card" id="u5q4">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(78,201,148,0.15);color:var(--unit5);">Q4</span>
+    <div class="q-title">What is FinOps in the context of data engineering, and how can engineers optimize costs?</div>
+  </div>
+  <div class="q-body">
+    <ul class="ans-list green">
+      <li><b>What is FinOps?</b> FinOps (Financial Operations) is the practice of optimizing cloud infrastructure costs in data engineering. Cloud data warehouses like Snowflake and BigQuery charge per query scanned — give hundreds of analysts unrestricted query access and costs can explode, a phenomenon called the "Tragedy of the Commons."</li>
+      <li><b>Materialized Views — pre-compute instead of re-compute:</b> A materialized view is a pre-saved, physically stored result of a common query. Instead of scanning 5 billion rows every time someone opens the sales dashboard, the engine reads the pre-computed summary (a few thousand rows). Updated on a schedule, this can cut query costs by 99%.</li>
+      <li><b>Lazy Serving — don't update what nobody's watching:</b> Instead of refreshing a dashboard every 5 minutes 24 hours a day (288 refreshes/day), only trigger the refresh when a user actually opens the report. If the report is viewed once a week, you've reduced compute from 2,016 runs to just 1 — a 2,016× cost reduction.</li>
+      <li><b>Partition Pruning and Clustering:</b> Organizing data files by date partitions means a query for "January sales" only scans January files, skipping the other 11 months entirely. Clustering further groups related rows within partitions, reducing the data scanned per query.</li>
+      <li><b>Query governance and cost attribution:</b> Implementing query cost budgets per team or user prevents runaway spending. When a data scientist accidentally runs a full table scan against a 10 TB table, a guardrail can reject the query before it runs, saving money and prompting the user to add filters first.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- U5 Q5 -->
+<div class="q-card" id="u5q5">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(78,201,148,0.15);color:var(--unit5);">Q5</span>
+    <div class="q-title">Compare and contrast the Star Schema and the Snowflake Schema in Dimensional Modelling.</div>
+  </div>
+  <div class="q-body">
+    <div class="tbl-wrap u5-tbl">
+      <table>
+        <thead><tr><th>Aspect</th><th>Star Schema</th><th>Snowflake Schema</th></tr></thead>
+        <tbody>
+          <tr><td>Structure</td><td>Central Fact Table surrounded directly by Dimension Tables</td><td>Dimension Tables are normalized into sub-dimension tables (multi-level)</td></tr>
+          <tr><td>Shape analogy</td><td>One central star — fact in the middle, dimensions as points</td><td>A snowflake — dimensions branch into sub-dimensions, like snowflake arms</td></tr>
+          <tr><td>Normalization</td><td>Denormalized — data is repeated across dimension tables for simplicity</td><td>Normalized — redundancy eliminated by splitting dimensions into sub-tables</td></tr>
+          <tr><td>Query complexity</td><td>Simple — fewer JOINs needed (typically 1 join per dimension)</td><td>Complex — requires many JOINs across multiple sub-dimension tables</td></tr>
+          <tr><td>Query speed</td><td>Faster — fewer joins = less compute time</td><td>Slower — more joins = more processing overhead</td></tr>
+          <tr><td>Storage cost</td><td>Higher — duplicate data exists across dimension tables</td><td>Lower — normalized structure eliminates redundancy</td></tr>
+          <tr><td>Data integrity</td><td>Lower — duplicate data can lead to inconsistencies if not managed</td><td>Higher — single source of truth for each attribute</td></tr>
+          <tr><td>Best for</td><td>Cloud warehouses (Snowflake, BigQuery) where storage is cheap and human analyst time is expensive</td><td>On-premise systems where storage cost is high and DBA-managed consistency is critical</td></tr>
+          <tr><td>Modern standard?</td><td>Yes — considered the gold standard for cloud BI</td><td>Less common in modern cloud analytics</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Key insight:</b> In the cloud era, storage is cheap and human time is expensive. Writing a simple 3-table JOIN query (Star) takes 5 minutes. Writing a 12-table JOIN query (Snowflake) takes an hour. That's why Star Schema dominates modern cloud analytics.</div>
+  </div>
+</div>
+
+<!-- U5 Q6 -->
+<div class="q-card" id="u5q6">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(78,201,148,0.15);color:var(--unit5);">Q6</span>
+    <div class="q-title">Describe the role of Business Intelligence (BI) tools as "translators" in the serving layer.</div>
+  </div>
+  <div class="q-body">
+    <ul class="ans-list green">
+      <li><b>The translation problem:</b> Raw data in a warehouse is expressed as cryptic table names (fact_orders_v3), column IDs (store_id_01), and complex SQL joins spanning dozens of tables. A business user — a marketing manager or a sales VP — cannot (and should not have to) understand this. BI tools act as translators between raw data and human intuition.</li>
+      <li><b>Abstraction via Semantic Layer:</b> BI tools maintain a semantic layer that maps technical column names to friendly business terms. <span class="chip green">store_id_01</span> becomes "Store Location." <span class="chip green">SUM(sale_amount) - SUM(return_amount)</span> becomes "Net Revenue." Users drag-and-drop business concepts; the BI tool generates SQL automatically behind the scenes.</li>
+      <li><b>Calculated Measures — Single Source of Truth:</b> Defining complex logic once (like "Year-Over-Year Growth = (This Year's Revenue - Last Year's Revenue) / Last Year's Revenue") means every report in the entire organization uses the same calculation. There's no risk of different teams computing the same KPI differently and presenting conflicting numbers to leadership.</li>
+      <li><b>Interactive Exploration:</b> Modern BI tools (Looker, Tableau, Power BI) use UI-to-SQL engines. When a user drags "Region" onto a bar chart and adds a "Date" filter, the tool dynamically generates the SQL query, runs it against the warehouse, and renders the result — all without the user writing a single line of SQL.</li>
+      <li><b>Distribution — Push vs Pull:</b> Data reaches users via two modes: Pull (the user logs into a portal and manually refreshes the dashboard) and Push (an automated alert sends a Slack message or email when a KPI crosses a threshold — like "Sales dropped below ₹10 Lakhs today"). Push distribution ensures stakeholders are informed without having to remember to check.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- U5 Q7 -->
+<div class="q-card" id="u5q7">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(78,201,148,0.15);color:var(--unit5);">Q7</span>
+    <div class="q-title">Evaluate the "Data Lakehouse" architecture and how it solves the "Two-Copy Problem."</div>
+  </div>
+  <div class="q-body">
+    <div class="flow-wrap">
+      <div class="flow-title">// Data Lakehouse Architecture — Solving the Two-Copy Problem</div>
+      <svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:auto;">
+        <!-- OLD approach -->
+        <text x="170" y="22" fill="#e25c6a" font-size="11" font-weight="bold" text-anchor="middle" font-style="italic">OLD: Two-Copy Problem</text>
+        <rect x="30" y="32" width="130" height="50" rx="8" fill="#1c2030" stroke="#e25c6a" stroke-width="1.5"/>
+        <text x="95" y="54" fill="#e25c6a" font-size="10" font-weight="bold" text-anchor="middle">DATA LAKE</text>
+        <text x="95" y="70" fill="#8891aa" font-size="9" text-anchor="middle">Raw data (S3/HDFS)</text>
+
+        <text x="175" y="62" fill="#8891aa" font-size="18" text-anchor="middle">→</text>
+        <text x="175" y="75" fill="#e25c6a" font-size="8" text-anchor="middle">ETL (complex!)</text>
+
+        <rect x="210" y="32" width="130" height="50" rx="8" fill="#1c2030" stroke="#e25c6a" stroke-width="1.5"/>
+        <text x="275" y="54" fill="#e25c6a" font-size="10" font-weight="bold" text-anchor="middle">DATA WAREHOUSE</text>
+        <text x="275" y="70" fill="#8891aa" font-size="9" text-anchor="middle">Structured (Redshift)</text>
+
+        <text x="170" y="105" fill="#8891aa" font-size="9" text-anchor="middle">↑ Duplicate data, complex ETL, stale copies, high cost</text>
+
+        <!-- Divider -->
+        <line x1="30" y1="118" x2="660" y2="118" stroke="#2a2f40" stroke-width="1" stroke-dasharray="6,4"/>
+
+        <!-- NEW approach -->
+        <text x="450" y="140" fill="#4ec994" font-size="11" font-weight="bold" text-anchor="middle" font-style="italic">NEW: Data Lakehouse</text>
+
+        <rect x="280" y="152" width="175" height="60" rx="8" fill="#1c2030" stroke="#4ec994" stroke-width="2"/>
+        <text x="367" y="176" fill="#4ec994" font-size="11" font-weight="bold" text-anchor="middle">OBJECT STORAGE</text>
+        <text x="367" y="192" fill="#8891aa" font-size="9" text-anchor="middle">Raw + Structured data (S3)</text>
+        <text x="367" y="204" fill="#4ec994" font-size="8" text-anchor="middle">+ Delta Lake / Iceberg / Hudi</text>
+
+        <!-- Features -->
+        <rect x="50" y="165" width="105" height="35" rx="6" fill="#0d1a14" stroke="#4ec994" stroke-width="1"/>
+        <text x="102" y="181" fill="#4ec994" font-size="9" font-weight="bold" text-anchor="middle">SCHEMA EVOLUTION</text>
+        <text x="102" y="194" fill="#8891aa" font-size="8" text-anchor="middle">Add columns safely</text>
+        <line x1="155" y1="182" x2="280" y2="182" stroke="#4ec994" stroke-width="1" stroke-dasharray="4,3"/>
+
+        <rect x="50" y="210" width="105" height="35" rx="6" fill="#0d1a14" stroke="#4ec994" stroke-width="1"/>
+        <text x="102" y="226" fill="#4ec994" font-size="9" font-weight="bold" text-anchor="middle">TIME TRAVEL</text>
+        <text x="102" y="239" fill="#8891aa" font-size="8" text-anchor="middle">Query past versions</text>
+        <line x1="155" y1="227" x2="280" y2="210" stroke="#4ec994" stroke-width="1" stroke-dasharray="4,3"/>
+
+        <rect x="530" y="165" width="120" height="35" rx="6" fill="#0d1a14" stroke="#4ec994" stroke-width="1"/>
+        <text x="590" y="181" fill="#4ec994" font-size="9" font-weight="bold" text-anchor="middle">UPSERTS/DELETES</text>
+        <text x="590" y="194" fill="#8891aa" font-size="8" text-anchor="middle">GDPR compliance</text>
+        <line x1="455" y1="182" x2="530" y2="182" stroke="#4ec994" stroke-width="1" stroke-dasharray="4,3"/>
+
+        <rect x="530" y="210" width="120" height="35" rx="6" fill="#0d1a14" stroke="#4ec994" stroke-width="1"/>
+        <text x="590" y="226" fill="#4ec994" font-size="9" font-weight="bold" text-anchor="middle">COMPUTE SPLIT</text>
+        <text x="590" y="239" fill="#8891aa" font-size="8" text-anchor="middle">Spark + Trino on same data</text>
+        <line x1="455" y1="210" x2="530" y2="227" stroke="#4ec994" stroke-width="1" stroke-dasharray="4,3"/>
+      </svg>
+    </div>
+    <ul class="ans-list green">
+      <li><b>The Two-Copy Problem explained:</b> Historically, companies stored raw data in a Data Lake (cheap) and a clean version in a Data Warehouse (expensive). That's two copies of the same data, two ETL pipelines keeping them in sync, and they're always slightly out of sync — stale data in the warehouse caused by ETL delays.</li>
+      <li><b>The Lakehouse solution — one copy, both capabilities:</b> The Lakehouse stores data once in cheap object storage (S3, GCS) and adds an Open Table Format layer (Delta Lake, Apache Iceberg, Apache Hudi) on top. This metadata layer gives the lake warehouse-like superpowers without moving data anywhere.</li>
+      <li><b>Schema Evolution:</b> Adds or modifies columns in a table definition without rewriting all the data files. Existing queries continue working; new queries can use new columns. No pipeline breaks, no manual migrations.</li>
+      <li><b>Time Travel (Data Versioning):</b> Every write creates a new version. You can query <span class="chip green">SELECT * FROM orders VERSION AS OF '2024-12-01'</span> to see exactly what the data looked like on a specific date — invaluable for debugging and auditing.</li>
+      <li><b>Upserts and Deletes for GDPR:</b> Object storage is normally immutable. Open Table Formats add the ability to update or delete specific rows while maintaining the file's immutability underneath. This enables "Right to be Forgotten" compliance — deleting a specific customer's data from a petabyte lake.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- U5 Q8 -->
+<div class="q-card" id="u5q8">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(78,201,148,0.15);color:var(--unit5);">Q8</span>
+    <div class="q-title">Explain the concept of "Self-Service Analytics" and the importance of a Semantic Layer.</div>
+  </div>
+  <div class="q-body">
+    <ul class="ans-list green">
+      <li><b>The old "gatekeeper" problem:</b> Traditionally, every analytics request went through the data team — analysts would email a data engineer, who would write a SQL query, send back a CSV, and the analyst would paste it into Excel. This created a bottleneck where the data team was perpetually buried in ad hoc requests instead of doing strategic work.</li>
+      <li><b>Self-Service Analytics — the "shop" model:</b> In this model, the data team builds and maintains a well-organized "shop" of trusted, documented datasets. Analysts browse the catalogue, find the table they need, and answer their own questions. The data team shifts from "fulfilling orders" to "building the shop" — a fundamentally better use of engineering talent.</li>
+      <li><b>Data Catalogue — the search engine for data:</b> Acts as Google for internal data. Analysts search for "Customer Churn" and find the table, its column definitions, the name of the data owner, when it was last refreshed, how many other analysts use it (social proof), and its lineage (which source systems feed into it).</li>
+      <li><b>Semantic Layer — translating tech to business:</b> Maps cryptic column names (<span class="chip green">store_id_01</span>) to human-readable business terms (<span class="chip green">Store Location</span>). Defines complex metrics once — "Turnover Rate = (Resignations / Average Headcount) × 100" — and makes them available to all users. No one needs to know the SQL; they just select the metric.</li>
+      <li><b>Data Lineage — "where did this number come from?":</b> When a CFO questions a revenue figure in a board presentation, the analyst can click on the number in the catalogue and see its entire ancestry: which transformation created it, which raw table fed it, which source system it originally came from, and when each step ran. This traceability is what separates trustworthy analytics from guesswork.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- U5 Q9 -->
+<div class="q-card" id="u5q9">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(78,201,148,0.15);color:var(--unit5);">Q9</span>
+    <div class="q-title">What is "Training-Serving Skew" in Machine Learning, and how do Feature Stores address it?</div>
+  </div>
+  <div class="q-body">
+    <ul class="ans-list green">
+      <li><b>What is Training-Serving Skew?</b> It's the single biggest reason ML models fail after deployment. The model is trained on data calculated one way (offline, in Python notebooks), but when it runs in production, the same "features" are calculated differently (in Java services, with live data). The model was never trained on what it's actually seeing — so its predictions are wrong.</li>
+      <li><b>Logic Skew — the language gap:</b> A data scientist calculates "average order value over last 7 days" in Python using Pandas during training. The production Java service calculates it using a different SQL query with a slightly different window definition. Same concept, different answer — the model behaves differently in production than in testing.</li>
+      <li><b>Data Skew — stale production data:</b> The training data was refreshed nightly, but the production prediction service uses data from a database that's 3 days behind. The model sees "stale" context and makes predictions based on outdated customer behavior.</li>
+      <li><b>Temporal Skew — the "future leak" problem:</b> During training, if you accidentally include data that wouldn't have been available at prediction time (e.g., using the final sale price to predict whether a customer will buy), the model learns from the future. It performs brilliantly in backtesting and fails completely in real deployment.</li>
+      <li><b>Feature Stores — the one-code solution:</b> A Feature Store (like Feast, Tecton, or Redis-based custom stores) centralizes feature computation logic. The code for "average order value" is written exactly once and used by both the training pipeline (offline) and the real-time prediction service (online). One code path = zero skew. Examples: Redis for real-time lookup, Hive or S3 for offline training data — both sharing the same feature logic.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- U5 Q10 -->
+<div class="q-card" id="u5q10">
+  <div class="q-header">
+    <span class="q-num" style="background:rgba(78,201,148,0.15);color:var(--unit5);">Q10</span>
+    <div class="q-title">Discuss the future of Data Engineering, specifically regarding Data Mesh and AI-Augmented Engineering.</div>
+  </div>
+  <div class="q-body">
+    <ul class="ans-list green">
+      <li><b>From "plumbing" to "product design":</b> The data engineering field is evolving from a technical role focused on moving data around (pipelines, ETL, schema management) toward a product design role focused on building data products that entire organizations consume. The future DE is as much a product manager as an infrastructure engineer.</li>
+      <li><b>Data Mesh — decentralized ownership:</b> In the traditional centralized model, one overloaded data team owns all pipelines for the entire company. In a Data Mesh, data ownership moves to the domain teams that generate the data — the Sales team owns and publishes sales data as a "product," the Marketing team owns marketing data, and so on. Each domain publishes their data with agreed quality standards (SLAs, schemas, freshness). The central data team focuses on governance standards and shared infrastructure, not individual pipelines.</li>
+      <li><b>AI-Augmented Engineering — LLMs as junior engineers:</b> Large Language Models (GPT, Claude, Gemini) are already being used to automate tedious DE tasks: writing boilerplate SQL transformations, generating data pipeline documentation, producing unit tests for dbt models, and drafting data contracts. This frees senior engineers to focus on architecture decisions, performance optimization, and ethical data sourcing.</li>
+      <li><b>Real-time streaming becomes the default:</b> The industry is moving away from the comfort of nightly batch jobs toward real-time streaming as the baseline expectation. Tools like Apache Kafka, Apache Flink, and AWS Kinesis are maturing, making streaming accessible to more teams. "Data from yesterday" will become as unacceptable as "website from 2005."</li>
+      <li><b>FinOps-driven efficiency as a core competency:</b> As cloud bills grow, cost optimization becomes a first-class engineering skill — not an afterthought. Future data engineers will be measured not just on pipeline reliability and latency, but on cost-per-query and cost-per-insight. Building efficient, cost-aware architectures will be as valued as building correct ones.</li>
+    </ul>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer style="border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--text-muted);font-size:0.82rem;font-family:'JetBrains Mono',monospace;">
+  <span style="color:var(--accent)">DATA ENGINEERING</span> · Units 3, 4 &amp; 5 · VI Semester CSE-IoT &amp; CSE-DS
+  <br/>Reference: <em>Fundamentals of Data Engineering</em> — Joe Reis &amp; Matt Housley, 2022
+</footer>
+
+</body>
+</html>
